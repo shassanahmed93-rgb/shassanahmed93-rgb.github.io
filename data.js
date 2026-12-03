@@ -498,6 +498,35 @@ const SITE = {
         "study": "https://github.com/shassanahmed93-rgb/linux-ctfs#readme"
       }
     }
+    {
+      "slug": "nexaflow-soc2-readiness",
+      "name": "NexaFlow | SOC 2 Readiness & Client Onboarding",
+      "subtitle": "End-to-end SOC 2 readiness simulation for a fictional 40-person SaaS company",
+      "category": "assurance",
+      "tags": [
+        "SOC 2",
+        "Trust Services Criteria",
+        "Type II Readiness",
+        "Policy Development",
+        "Control Mapping",
+        "Evidence Management"
+      ],
+      "summary": "A practical client-readiness starter kit covering system scoping, category selection, ten core policies, mapped controls, evidence requests, kickoff materials and a 30-day delivery plan.",
+      "points": [
+        "Defined a proposed system boundary and justified Security, Availability and Confidentiality in scope, with Privacy and Processing Integrity subject to further validation.",
+        "Created ten policy drafts, an illustrative control matrix, an evidence request list and a 30-day milestone tracker with accountable owners.",
+        "Prepared a client kickoff deck and five-minute narration script. The recording remains outstanding. This is a fictional readiness simulation, not an audit or compliance conclusion."
+      ],
+      "link": "https://github.com/shassanahmed93-rgb/grc-portfolio-to-show/tree/main/projects/nexaflow-soc2",
+      "presentation": {
+        "id": "nexaflow-soc2-readiness",
+        "kind": "SOC 2 readiness · Fictional SaaS client",
+        "summary": "Take a 40-person SaaS company from initial scope decisions to control ownership, evidence planning and a 30-day readiness roadmap.",
+        "metric": "10 policies · Control matrix · 30-day plan",
+        "route": "Scope → Criteria → Policies → Controls → Evidence → Kickoff",
+        "study": "https://github.com/shassanahmed93-rgb/grc-portfolio-to-show/tree/main/projects/nexaflow-soc2"
+      }
+    },
   ],
   "certifications": [
     {
