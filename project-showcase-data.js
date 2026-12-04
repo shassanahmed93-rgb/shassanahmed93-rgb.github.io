@@ -1,5 +1,19 @@
 window.PORTFOLIO_SLIDES = [
 {
+  "title": "AccessReview Pro | Quarterly Access Review Simulation",
+  "label": "SOX-oriented ITGC · Fictional data",
+  "summary": "Reconcile AWS IAM and GitHub access inventories to a sample HR roster, review surfaced exceptions, and retain verifiable evidence.",
+  "proof": "15 synthetic inventory records · 7 sample exceptions · SHA-256 evidence manifest · Human sign-off pending",
+  "url": "/projects/access-review-pro/",
+  "source": "https://github.com/shassanahmed93-rgb/access-review-pro",
+  "frames": [
+    "Collect fictional AWS IAM and GitHub access inventories",
+    "Reconcile identities to the sample HR roster and inspect exceptions",
+    "Keep reviewer decisions open, then retain the evidence bundle and hashes"
+  ],
+  "presentationId": 26
+},
+{
   "title": "Responsible AI Governance | NexaReach Studio",
   "label": "NIST AI RMF · Fictional remote marketing agency",
   "summary": "Connect 12 governance gaps and 10 evaluated risks to practical controls, clear owners and evidence requirements.",

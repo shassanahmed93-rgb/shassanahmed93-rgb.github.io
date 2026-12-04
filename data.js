@@ -497,7 +497,29 @@ const SITE = {
         "route": "Learning exercise",
         "study": "https://github.com/shassanahmed93-rgb/linux-ctfs#readme"
       }
-    }
+    },
+    {
+      "slug": "access-review-pro",
+      "name": "AccessReview Pro | Quarterly Access Review Simulation",
+      "subtitle": "SOX-oriented ITGC access review workflow · Fictional data",
+      "category": "assurance",
+      "tags": ["Access Reviews", "ITGC / SOX", "AWS IAM", "GitHub", "Python", "Evidence Integrity"],
+      "summary": "Reconcile AWS IAM and GitHub inventories to a fictional HR roster, surface review exceptions, and retain evidence with verifiable hashes.",
+      "points": [
+        "Designed a repeatable workflow for system inventory, email-based identity reconciliation, exception review, and evidence retention.",
+        "The sample bundle contains 15 synthetic inventory records and seven surfaced exceptions across AWS IAM and GitHub.",
+        "Produces CSV/JSON evidence and a SHA-256 manifest; reviewer decisions remain open for human validation. This is a portfolio simulation, not a compliance conclusion."
+      ],
+      "link": "projects/access-review-pro/",
+      "presentation": {
+        "id": "access-review-pro",
+        "kind": "Access review control simulation · Fictional data",
+        "summary": "Follow a quarterly access review from population collection and roster reconciliation through exception investigation and evidence retention.",
+        "metric": "15 synthetic records · 7 sample exceptions",
+        "route": "Collect → Reconcile → Review → Sign off → Retain",
+        "study": "https://github.com/shassanahmed93-rgb/access-review-pro"
+      }
+    },
     {
       "slug": "nexaflow-soc2-readiness",
       "name": "NexaFlow | SOC 2 Readiness & Client Onboarding",
