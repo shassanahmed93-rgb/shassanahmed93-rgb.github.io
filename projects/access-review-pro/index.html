@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fictional quarterly access review simulation covering AWS IAM, GitHub, identity reconciliation, exception review and evidence integrity.">
+  <meta property="og:title" content="AccessReview Pro | Syed Hassan Ahmed">
+  <meta property="og:description" content="A fictional access review control simulation with synthetic records and human-owned review decisions.">
+  <meta name="theme-color" content="#0a101c">
+  <link rel="canonical" href="https://shassanahmed.space/projects/access-review-pro/">
+  <link rel="stylesheet" href="/portfolio-mobile.css?v=1">
+  <title>AccessReview Pro | Syed Hassan Ahmed</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0a101c;--panel:#111a2b;--line:#233350;--text:#dde7f5;--muted:#9aabc4;--cyan:#3fd8ec;--green:#5be3a1;--amber:#ffb454}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+    .wrap{width:min(1080px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line);background:#0a101cf2}
+    .top{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:700;color:var(--text)}.nav{display:flex;gap:18px;font-size:14px}
+    main{padding:58px 0 72px}.eyebrow{font:12px ui-monospace,monospace;letter-spacing:1.3px;color:var(--green);text-transform:uppercase}
+    h1{font-size:clamp(38px,6vw,66px);line-height:1.08;letter-spacing:-2px;margin:12px 0 16px}.lead{font-size:19px;color:var(--muted);max-width:770px}
+    .notice{border:1px solid #6a5030;background:#2c2419;color:#f4d8aa;border-radius:9px;padding:14px 18px;margin:26px 0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:21px}
+    .stat strong{display:block;font-size:32px;line-height:1.2}.stat span,.muted{color:var(--muted);font-size:14px}
+    section{padding:28px 0;border-top:1px solid var(--line)}h2{font-size:25px;line-height:1.25;margin:0 0 12px}h3{font-size:17px;margin:0 0 7px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card p{color:var(--muted);margin:0}.steps{counter-reset:step;list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .steps li{counter-increment:step;background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:10px}.steps li:before{content:"0" counter(step);display:block;color:var(--green);font:12px ui-monospace,monospace;margin-bottom:8px}
+    .links{display:flex;gap:12px;flex-wrap:wrap}.button{display:inline-block;border:1px solid var(--cyan);border-radius:7px;padding:10px 14px;color:var(--cyan)}.button.primary{background:var(--cyan);color:#07141b;font-weight:700}
+    footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);font-size:13px}
+    @media(max-width:680px){.wrap{width:calc(100% - 32px)}.top{align-items:flex-start;flex-direction:column;padding:14px 0}.nav{gap:14px;flex-wrap:wrap}main{padding:38px 0 52px}.stats,.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stat strong{font-size:29px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="brand" href="/">Syed Hassan Ahmed <span class="muted">/ Portfolio</span></a>
+    <nav class="nav" aria-label="Project links"><a href="/">← Portfolio</a><a href="https://github.com/shassanahmed93-rgb/access-review-pro">Source repository ↗</a></nav>
+  </div></header>
+  <main class="wrap">
+    <p class="eyebrow">Access governance · ITGC · 2026 Q4</p>
+    <h1>AccessReview Pro</h1>
+    <p class="lead">A repeatable quarterly access review simulation that connects system inventories, workforce status, exception handling, reviewer decisions, and retained evidence.</p>
+    <div class="notice"><strong>Fictional portfolio simulation.</strong> All identities and records are synthetic. This example is not a real access review, audit, or compliance conclusion. No access changes are made by the tool.</div>
+    <div class="stats" aria-label="Sample evidence summary">
+      <div class="stat"><strong>15</strong><span>Synthetic inventory records</span></div>
+      <div class="stat"><strong>7</strong><span>Sample exceptions surfaced</span></div>
+      <div class="stat"><strong>2</strong><span>Systems represented: AWS IAM and GitHub</span></div>
+    </div>
+    <section>
+      <h2>Control workflow</h2>
+      <ol class="steps">
+        <li>Collect read-only account inventories</li>
+        <li>Reconcile normalized emails to a fictional HR roster</li>
+        <li>Route exceptions for owner and reviewer investigation</li>
+        <li>Retain source files, review packets, and SHA-256 hashes</li>
+      </ol>
+    </section>
+    <section>
+      <h2>What the sample demonstrates</h2>
+      <div class="grid">
+        <article class="card"><h3>Consistent identity review</h3><p>Account records are compared with workforce status and ownership information. Missing or unmatched identity data stays visible for human follow-up.</p></article>
+        <article class="card"><h3>Actionable exception handling</h3><p>The fictional sample includes active access for a terminated user, admin-level access without recorded authorization, ownerless accounts, and an unavailable email.</p></article>
+        <article class="card"><h3>Evidence integrity</h3><p>CSV and JSON inventories and exceptions are accompanied by a SHA-256 manifest so reviewers can verify the retained files.</p></article>
+        <article class="card"><h3>Human-owned decisions</h3><p>Sign-off packets are drafts. Reviewers must validate population completeness, investigate exceptions, record decisions, and assign any approved remediation.</p></article>
+      </div>
+    </section>
+    <section>
+      <h2>Project materials</h2>
+      <p class="muted">The repository includes the Python implementation, fictional source data, generated example outputs, reviewer sign-off templates, and setup instructions.</p>
+      <div class="links">
+        <a class="button primary" href="https://github.com/shassanahmed93-rgb/access-review-pro">View source and README ↗</a>
+        <a class="button" href="https://github.com/shassanahmed93-rgb/access-review-pro/tree/main/outputs/2026Q4-fictional-access-review">Browse sample evidence ↗</a>
+        <a class="button" href="https://github.com/shassanahmed93-rgb/access-review-pro/blob/main/outputs/2026Q4-fictional-access-review/exceptions.csv">Exceptions CSV ↗</a>
+        <a class="button" href="https://github.com/shassanahmed93-rgb/access-review-pro/blob/main/outputs/2026Q4-fictional-access-review/evidence_manifest.json">Evidence manifest ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Illustrative control design only · Source data and identities are fictional · Reviewer sign-off remains pending</div></footer>
+</body>
+</html>
