@@ -1,5 +1,27 @@
 window.PORTFOLIO_SLIDES = [
 {
+  "title": "SOC 2 Audit Evidence Tracker",
+  "label": "GRC workflow · Fictional 40-person SaaS",
+  "summary": "Coordinate 40 auditor requests, assign owners and deadlines, quality-check evidence packages, and distinguish internal readiness from auditor acceptance.",
+  "proof": "40 requests · 15 QA checks · 5 status categories · Evidence mapping",
+  "url": "/projects/soc2-audit-evidence-tracker/",
+  "source": "https://github.com/shassanahmed93-rgb/soc2-audit-evidence-tracker",
+  "image": "/projects/soc2-audit-evidence-tracker/cover.svg",
+  "frames": [
+    "Register requests, indicative criteria mappings, owners and due dates",
+    "Run evidence packages through completeness, period, approval and traceability checks",
+    "Track remediation and prepare internally reviewed evidence for auditor review"
+  ],
+  "media": [
+    {
+      "url": "/projects/soc2-audit-evidence-tracker/cover.svg",
+      "label": "SOC 2 audit evidence tracker overview"
+    }
+  ],
+  "presentationId": 27
+},
+
+{
   "title": "AccessReview Pro | Quarterly Access Review Simulation",
   "label": "SOX-oriented ITGC · Fictional data",
   "summary": "Reconcile AWS IAM and GitHub access inventories to a sample HR roster, review surfaced exceptions, and retain verifiable evidence.",
