@@ -117,6 +117,38 @@ const SITE = {
   ],
   "projects": [
 {
+  "slug": "soc2-audit-evidence-tracker",
+  "name": "SOC 2 Audit Evidence Tracker",
+  "subtitle": "Auditor request coordination, evidence QA and indicative Trust Services Criteria mapping for a fictional SaaS company",
+  "category": "assurance",
+  "tags": [
+    "SOC 2",
+    "Audit Evidence",
+    "Trust Services Criteria",
+    "Evidence QA",
+    "Excel",
+    "Audit Coordination"
+  ],
+  "summary": "A 40-request evidence coordination simulation that makes ownership, deadlines, evidence quality and review readiness visible.",
+  "points": [
+    "Built an Excel tracker for a fictional 40-person B2B SaaS company, including a status dashboard, request owners, due dates and indicative Trust Services Criteria mapping.",
+    "Created an evidence QA checklist with 15 checks across three sample packages, showing a clean pass, an approval-timing gap and an incomplete testing package.",
+    "Documented request expectations, control mapping and production improvements. All company details and evidence are fictional; this is not a real audit or compliance determination."
+  ],
+  "link": "projects/soc2-audit-evidence-tracker/",
+  "presentation": {
+    "id": "soc2-audit-evidence-tracker",
+    "kind": "SOC 2 audit coordination · Fictional SaaS",
+    "summary": "Coordinate auditor requests, check evidence quality, and keep internal readiness separate from auditor acceptance.",
+    "image": "projects/soc2-audit-evidence-tracker/cover.svg",
+    "demo": "projects/soc2-audit-evidence-tracker/",
+    "study": "https://github.com/shassanahmed93-rgb/soc2-audit-evidence-tracker",
+    "metric": "40 requests · 15 QA checks",
+    "route": "Request → Assign → Collect → QA → Remediate"
+  }
+},
+
+{
   "slug": "ai-governance",
   "name": "Responsible AI Governance | NexaReach Studio",
   "subtitle": "NIST AI RMF case study for a fictional remote marketing agency",
