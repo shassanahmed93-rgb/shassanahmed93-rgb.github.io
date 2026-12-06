@@ -581,6 +581,31 @@ const SITE = {
         "study": "https://github.com/shassanahmed93-rgb/grc-portfolio-to-show/tree/main/projects/nexaflow-soc2"
       }
     },
+    {
+      "slug": "propertyfin-risk-assessment",
+      "name": "PropertyFin Enterprise Risk Assessment",
+      "subtitle": "Enterprise risk assessment for a fictional property valuation fintech",
+      "category": "assurance",
+      "tags": ["Enterprise Risk", "Risk Register", "Control Assessment", "GLBA", "CCPA/CPRA", "GDPR"],
+      "summary": "A complete risk assessment workflow covering 18 assets, 10 threat scenarios, a 5×5 scoring model, control effectiveness, treatment planning, and executive risk acceptance.",
+      "points": [
+        "Inventoried 18 business and technology assets and classified ten categories of data across confidentiality, integrity, and availability needs.",
+        "Documented ten threat scenarios with inherent and residual likelihood/impact scores, named risk owners, treatment actions, target dates, and review dates.",
+        "Assessed controls across design adequacy, implementation, operating effectiveness, and evidence quality; mapped key risks to GLBA, CCPA/CPRA, and GDPR themes.",
+        "Prepared an executive summary and a time-bound, explicitly fictional risk acceptance record with compensating controls and a 31 March 2027 review date."
+      ],
+      "link": "https://github.com/shassanahmed93-rgb/propertyfin-enterprise-risk-assessment",
+      "presentation": {
+        "id": "propertyfin-risk-assessment",
+        "kind": "Enterprise risk assessment · Fictional fintech",
+        "summary": "Follow a property valuation fintech from asset inventory and threat scenarios to control assessment, treatment decisions, and executive reporting.",
+        "image": "projects/propertyfin-risk-assessment/cover.svg",
+        "demo": "projects/propertyfin-risk-assessment/",
+        "study": "https://github.com/shassanahmed93-rgb/propertyfin-enterprise-risk-assessment",
+        "metric": "18 assets · 10 risks · 1 accepted risk",
+        "route": "Scope → Identify → Score → Assess → Treat → Report"
+      }
+    },
   ],
   "certifications": [
     {
