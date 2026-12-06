@@ -451,7 +451,7 @@ window.PORTFOLIO_SLIDES = [
     ],
     "output": "{\n  \"id\": \"IR-010\",\n  \"title\": \"Incident report\",\n  \"finding\": \"Synthetic AWS CloudTrail logging interruption\",\n  \"impact\": \"Potential visibility gap in the synthetic lab\",\n  \"evidence\": [\n    \"E-001 StopLogging at 10:01 UTC\",\n    \"E-002 StartLogging at 10:09 UTC\"\n  ],\n  \"remediation\": {\n    \"fix\": \"Restore logging and restrict StopLogging to break-glass access.\",\n    \"owner\": \"Cloud Operations\"\n  },\n  \"verification\": \"passed\",\n  \"status\": \"ready for closure review\"\n}",
     "presentationId": 22
-  }
+  },
 {
   "title": "PropertyFin Enterprise Risk Assessment",
   "label": "Enterprise risk · Fictional property valuation fintech",
@@ -473,4 +473,4 @@ window.PORTFOLIO_SLIDES = [
   ],
   "presentationId": 28
 },
-];\n
+];
