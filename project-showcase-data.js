@@ -452,4 +452,25 @@ window.PORTFOLIO_SLIDES = [
     "output": "{\n  \"id\": \"IR-010\",\n  \"title\": \"Incident report\",\n  \"finding\": \"Synthetic AWS CloudTrail logging interruption\",\n  \"impact\": \"Potential visibility gap in the synthetic lab\",\n  \"evidence\": [\n    \"E-001 StopLogging at 10:01 UTC\",\n    \"E-002 StartLogging at 10:09 UTC\"\n  ],\n  \"remediation\": {\n    \"fix\": \"Restore logging and restrict StopLogging to break-glass access.\",\n    \"owner\": \"Cloud Operations\"\n  },\n  \"verification\": \"passed\",\n  \"status\": \"ready for closure review\"\n}",
     "presentationId": 22
   }
-];
+{
+  "title": "PropertyFin Enterprise Risk Assessment",
+  "label": "Enterprise risk · Fictional property valuation fintech",
+  "summary": "Move from asset inventory and ten threat scenarios to control evaluation, treatment decisions, and an executive risk acceptance record.",
+  "proof": "18 assets · 10 risk scenarios · 5×5 scoring · 1 time-bound risk acceptance",
+  "url": "/projects/propertyfin-risk-assessment/",
+  "source": "https://github.com/shassanahmed93-rgb/propertyfin-enterprise-risk-assessment",
+  "image": "/projects/propertyfin-risk-assessment/cover.svg",
+  "frames": [
+    "Inventory the business assets and classify the data they hold",
+    "Score inherent and residual risks, then evaluate control evidence",
+    "Assign treatment owners and document executive risk decisions"
+  ],
+  "media": [
+    {
+      "url": "/projects/propertyfin-risk-assessment/cover.svg",
+      "label": "PropertyFin enterprise risk assessment overview"
+    }
+  ],
+  "presentationId": 28
+},
+];\n
