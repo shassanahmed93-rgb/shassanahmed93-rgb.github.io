@@ -606,6 +606,29 @@ const SITE = {
         "route": "Scope → Identify → Score → Assess → Treat → Report"
       }
     },
+    {
+      "slug": "cyber-insurance-underwriting",
+      "name": "Cyber Insurance Underwriting Assessment",
+      "subtitle": "Comparative public-disclosure assessment of MGM Resorts International and Caesars Entertainment",
+      "category": "assurance",
+      "tags": ["Cyber Risk", "Insurance Underwriting", "Risk Scoring", "SEC Filings", "Evidence Analysis"],
+      "summary": "Translate public cybersecurity disclosures into underwriting questions, qualitative loss scenarios, and a transparent weighted risk score.",
+      "points": [
+        "Produced two company-specific underwriting memos covering governance, loss scenarios, CISO questions, recommendations and information required before binding.",
+        "Applied a six-category weighted rubric and recorded 61/100 for MGM and 65/100 for Caesars as provisional public-evidence scores, not actual security maturity ratings.",
+        "Built structured company-score and evidence-register datasets, a data dictionary, and a browser-based comparison dashboard. Public disclosure gaps are treated as unknowns, not proof of missing controls."
+      ],
+      "link": "https://github.com/shassanahmed93-rgb/cyber-insurance-underwriting-assessment",
+      "presentation": {
+        "id": "cyber-insurance-underwriting",
+        "kind": "Cyber risk analysis · Public-source underwriting",
+        "summary": "Compare two hospitality operators using incident disclosures, governance evidence, risk scenarios and a consistent scoring rubric.",
+        "demo": "projects/cyber-insurance-underwriting/",
+        "study": "https://github.com/shassanahmed93-rgb/cyber-insurance-underwriting-assessment",
+        "metric": "2 companies · 6 categories · 61 vs 65 / 100",
+        "route": "Disclosures → Evidence → Scoring → Underwriting questions"
+      }
+    },
   ],
   "certifications": [
     {
