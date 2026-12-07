@@ -473,4 +473,18 @@ window.PORTFOLIO_SLIDES = [
   ],
   "presentationId": 28
 },
+{
+  "title": "Cyber Insurance Underwriting Assessment",
+  "label": "Cyber risk analysis · Public-source underwriting",
+  "summary": "Compare MGM Resorts International and Caesars Entertainment through incident disclosures, governance evidence, loss scenarios and a transparent weighted rubric.",
+  "proof": "2 companies · 6 categories · MGM 61/100 · Caesars 65/100",
+  "url": "/projects/cyber-insurance-underwriting/",
+  "source": "https://github.com/shassanahmed93-rgb/cyber-insurance-underwriting-assessment",
+  "frames": [
+    "Trace disclosed incidents and governance statements to primary public sources",
+    "Score six underwriting categories and compare evidence strength",
+    "Translate the findings into focused CISO questions and practical recommendations"
+  ],
+  "presentationId": 29
+},
 ];
