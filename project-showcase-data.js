@@ -487,4 +487,25 @@ window.PORTFOLIO_SLIDES = [
   ],
   "presentationId": 29
 },
+{
+  "title": "Multi-Framework Control Engineering",
+  "label": "GRC engineering · JSON Schema · GitHub Actions",
+  "summary": "Turn 25 fictional security controls into structured data, validate their shape, generate framework coverage documentation, and reject malformed changes in CI.",
+  "proof": "25 controls · 3 framework references · Automated validation · Verified CI pass/fail",
+  "url": "/projects/multi-framework-control-engineering/",
+  "source": "https://github.com/shassanahmed93-rgb/multi-framework-control-engineering",
+  "image": "/projects/multi-framework-control-engineering/cover.svg",
+  "frames": [
+    "Define control owners, test procedures, evidence sources and framework references in JSON",
+    "Validate records against JSON Schema and run Python unit tests",
+    "Generate the control catalogue and framework coverage matrix automatically"
+  ],
+  "media": [
+    {
+      "url": "/projects/multi-framework-control-engineering/cover.svg",
+      "label": "Multi-Framework Control Engineering project overview"
+    }
+  ],
+  "presentationId": 30
+},
 ];
