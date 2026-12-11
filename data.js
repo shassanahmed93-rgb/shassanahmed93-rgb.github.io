@@ -629,6 +629,30 @@ const SITE = {
         "route": "Disclosures → Evidence → Scoring → Underwriting questions"
       }
     },
+    {
+      "slug": "multi-framework-control-engineering",
+      "name": "Multi-Framework Control Engineering",
+      "subtitle": "Machine-readable security controls · JSON Schema · Python · GitHub Actions",
+      "category": "assurance",
+      "tags": ["GRC Engineering", "JSON Schema", "Python", "GitHub Actions", "ISO 27001", "SOC 2", "NIST CSF 2.0"],
+      "summary": "A control-engineering prototype that defines 25 fictional security controls once, validates them against a schema, and generates a control catalogue and framework coverage matrix.",
+      "points": [
+        "Modelled 25 controls with stable IDs, statements, accountable owners, test procedures, evidence sources, and illustrative framework references.",
+        "Built JSON Schema validation, Python validation and unit tests, generated Markdown documentation, and a read-only FastAPI interface.",
+        "Verified both sides of the CI quality gate: the valid baseline passed, while a deliberately malformed owner field was rejected by schema validation in an isolated demonstration pull request."
+      ],
+      "link": "projects/multi-framework-control-engineering/",
+      "presentation": {
+        "id": "multi-framework-control-engineering",
+        "kind": "GRC engineering · Portfolio prototype",
+        "summary": "See how a structured control library can be validated, tested, mapped, and documented through an automated engineering workflow.",
+        "image": "projects/multi-framework-control-engineering/cover.svg",
+        "demo": "projects/multi-framework-control-engineering/",
+        "study": "https://github.com/shassanahmed93-rgb/multi-framework-control-engineering",
+        "metric": "25 controls · 3 framework references · CI pass + fail",
+        "route": "Define → Validate → Test → Generate → Review"
+      }
+    },
   ],
   "certifications": [
     {
