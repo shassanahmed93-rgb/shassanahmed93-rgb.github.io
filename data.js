@@ -117,6 +117,30 @@ const SITE = {
   ],
   "projects": [
 {
+  "slug": "compliance-as-code",
+  "name": "AWS Compliance-as-Code Pipeline",
+  "subtitle": "Terraform, OPA/Conftest, GitHub Actions and governed exceptions",
+  "category": "engineering",
+  "tags": ["Compliance as Code", "Terraform", "OPA", "Conftest", "GitHub Actions", "SOC 2", "PCI DSS"],
+  "summary": "A CI policy gate that blocks insecure AWS changes, accepts a scoped approved exception, and blocks again when that exception expires.",
+  "points": [
+    "Authored Rego policies for public S3 access, default encryption and unrestricted SSH ingress, with indicative SOC 2 and PCI DSS cross-references.",
+    "Built a time-bound exception register requiring a matching rule, resource, owner, justification, approval state and expiry date.",
+    "Added deterministic CI scenarios for a blocked change, an active exception and an expired exception, plus evidence artifact retention. The project uses fictional fixtures and does not deploy AWS resources."
+  ],
+  "link": "projects/compliance-as-code/",
+  "presentation": {
+    "id": "compliance-as-code",
+    "kind": "GRC engineering · Policy-as-code",
+    "summary": "Turn infrastructure security requirements into executable controls and enforce exception expiry in CI.",
+    "image": "projects/compliance-as-code/cover.svg",
+    "demo": "projects/compliance-as-code/",
+    "study": "https://github.com/shassanahmed93-rgb/shassanahmed93-rgb.github.io/tree/main/projects/compliance-as-code",
+    "metric": "3 lifecycle scenarios · Rego policies · CI evidence",
+    "route": "Terraform → Policy Gate → Exception Review → Evidence"
+  }
+},
+{
   "slug": "soc2-audit-evidence-tracker",
   "name": "SOC 2 Audit Evidence Tracker",
   "subtitle": "Auditor request coordination, evidence QA and indicative Trust Services Criteria mapping for a fictional SaaS company",
