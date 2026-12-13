@@ -1,0 +1,74 @@
+name: Compliance as Code
+
+on:
+  pull_request:
+    paths:
+      - "projects/compliance-as-code/**"
+      - ".github/workflows/compliance-as-code.yml"
+  push:
+    branches: [main]
+    paths:
+      - "projects/compliance-as-code/**"
+      - ".github/workflows/compliance-as-code.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  policy-validation:
+    name: Terraform and OPA policy validation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/compliance-as-code
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Setup Conftest
+        uses: princespaghetti/setup-conftest@v1
+        with:
+          version: "0.56.0"
+
+      - name: Terraform format and validate
+        working-directory: projects/compliance-as-code/terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
+
+      - name: Build Terraform plan without contacting AWS
+        working-directory: projects/compliance-as-code/terraform
+        env:
+          AWS_ACCESS_KEY_ID: example
+          AWS_SECRET_ACCESS_KEY: example
+          AWS_DEFAULT_REGION: us-east-1
+          AWS_EC2_METADATA_DISABLED: "true"
+        run: |
+          terraform plan -refresh=false -input=false \
+            -var="bucket_name=compliance-as-code-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            -var="vpc_id=vpc-0123456789abcdef0" \
+            -out=tfplan
+          terraform show -json tfplan | jq --arg today "$(date -u +%F)" '. + {evaluation_date: $today}' > ../plan.json
+
+      - name: Enforce policies against the actual Terraform plan
+        run: conftest test plan.json --policy policy --data exceptions/approved
+
+      - name: Run deterministic exception lifecycle scenarios
+        run: bash scripts/run-scenarios.sh
+
+      - name: Upload policy evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compliance-policy-evidence
+          path: projects/compliance-as-code/evidence/
+          if-no-files-found: warn
+          retention-days: 30
