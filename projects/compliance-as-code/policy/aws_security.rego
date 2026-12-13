@@ -1,5 +1,7 @@
 package main
 
+import future.keywords.contains
+import future.keywords.if
 import future.keywords.in
 
 # Public S3 access protections must be enabled.
