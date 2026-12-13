@@ -31,7 +31,7 @@ projects/compliance-as-code/
 ├── .github/workflows/compliance.yml
 ├── terraform/ (main.tf, variables.tf, outputs.tf)
 ├── policy/aws_security.rego
-├── exceptions/ (approved.json, expired.json)
+├── exceptions/approved/exceptions.json\n├── exceptions/expired/exceptions.json
 ├── fixtures/ (three Terraform-plan-shaped test cases)
 ├── scripts/run-scenarios.sh
 └── README.md
