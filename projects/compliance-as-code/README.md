@@ -9,7 +9,7 @@ A portfolio engineering lab showing how Terraform infrastructure is evaluated ag
 
 ## What is built
 - Terraform defines a small S3 + security-group environment.
-- Conftest evaluates Terraform plan JSON against custom Rego policies.
+- Conftest evaluates the actual Terraform plan JSON against custom Rego policies, with deterministic fixture scenarios for exception lifecycle testing.
 - Policies detect public S3 access, missing default encryption, and unrestricted SSH ingress.
 - Each policy carries an indicative SOC 2 / PCI DSS mapping.
 - A JSON exception register requires an owner, justification, approval status, and expiry date.
