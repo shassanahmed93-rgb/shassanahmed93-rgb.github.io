@@ -1,1 +1,27 @@
-{"evaluation_date":"2026-12-13","resource_changes":[{"address":"aws_s3_bucket.evidence","type":"aws_s3_bucket","change":{"actions":["create"],"after":{"public_access_block":[{"block_public_acls":false,"block_public_policy":false,"ignore_public_acls":false,"restrict_public_buckets":false}]}}},{"address":"aws_security_group.admin","type":"aws_security_group","change":{"actions":["create"],"after":{"ingress":[{"from_port":22,"to_port":22,"protocol":"tcp","cidr_blocks":["0.0.0.0/0"]}]}}}]}
+{
+  "evaluation_date": "2026-12-13",
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.evidence",
+      "type": "aws_s3_bucket",
+      "change": {"actions": ["create"], "after": {"bucket": "fictional-evidence-bucket"}}
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.evidence",
+      "type": "aws_s3_bucket_public_access_block",
+      "change": {"actions": ["create"], "after": {
+        "block_public_acls": false,
+        "block_public_policy": false,
+        "ignore_public_acls": false,
+        "restrict_public_buckets": false
+      }}
+    },
+    {
+      "address": "aws_security_group.admin",
+      "type": "aws_security_group",
+      "change": {"actions": ["create"], "after": {"ingress": [{
+        "from_port": 22, "to_port": 22, "protocol": "tcp", "cidr_blocks": ["0.0.0.0/0"]
+      }]}}
+    }
+  ]
+}
