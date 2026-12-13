@@ -1,0 +1,44 @@
+name: Compliance as Code
+on:
+  pull_request:
+    paths: ["projects/compliance-as-code/**"]
+  push:
+    branches: [main]
+    paths: ["projects/compliance-as-code/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy-validation:
+    name: Terraform and OPA policy validation
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/compliance-as-code
+    steps:
+      - uses: actions/checkout@v4
+        name: Checkout
+      - uses: hashicorp/setup-terraform@v3
+        name: Setup Terraform
+        with:
+          terraform_version: "1.9.8"
+      - uses: princespaghetti/setup-conftest@v1
+        name: Setup Conftest
+        with:
+          version: "0.56.0"
+      - name: Terraform format and validate
+        working-directory: projects/compliance-as-code/terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
+      - name: Run exception lifecycle scenarios
+        run: bash scripts/run-scenarios.sh
+      - name: Upload policy evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compliance-policy-evidence
+          path: projects/compliance-as-code/evidence/
+          if-no-files-found: warn
+          retention-days: 30
