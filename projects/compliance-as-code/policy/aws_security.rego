@@ -62,7 +62,7 @@ deny contains msg if {
 # An exception is valid only for the exact policy + resource, with an accountable
 # owner, justification, approval state, and expiry on/after the injected evaluation date.
 exception_active(finding) if {
-  some exception in data.exceptions.exceptions
+  some exception in data.exceptions
   exception.rule_id == finding.id
   exception.resource == finding.address
   exception.owner != ""
