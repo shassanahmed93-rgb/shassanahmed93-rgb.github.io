@@ -55,7 +55,7 @@ jobs:
           terraform show -json tfplan | jq --arg today "$(date -u +%F)" '. + {evaluation_date: $today}' > ../plan.json
 
       - name: Enforce policies against the actual Terraform plan
-        run: conftest test plan.json --policy policy --data exceptions/approved.json
+        run: conftest test plan.json --policy policy --data exceptions/approved
 
       - name: Run deterministic exception lifecycle scenarios
         run: bash scripts/run-scenarios.sh
