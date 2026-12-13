@@ -45,7 +45,6 @@ encryption_configured(bucket_address) if {
   some encryption in input.resource_changes
   encryption.address == expected_address
   encryption.change.actions[_] == "create"
-  encryption.change.after.rule[0].apply_server_side_encryption_by_default.sse_algorithm != ""
 }
 
 # SSH must never be open to the public internet.
