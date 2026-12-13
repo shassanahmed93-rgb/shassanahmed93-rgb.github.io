@@ -1,0 +1,1 @@
+{"exceptions":[{"id":"EXC-2026-001","rule_id":"SSH_WORLD_OPEN","resource":"aws_security_group.admin","owner":"cloud-platform","justification":"Temporary migration-window fixture for exception-lifecycle demonstration. No live infrastructure is deployed.","status":"approved","approved_by":"security-reviewer","expires_at":"2027-01-15"}]}
