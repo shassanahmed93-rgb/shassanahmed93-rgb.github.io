@@ -1,0 +1,1 @@
+{"evaluation_date":"2026-12-13","resource_changes":[{"address":"aws_security_group.admin","type":"aws_security_group","change":{"actions":["create"],"after":{"ingress":[{"from_port":22,"to_port":22,"protocol":"tcp","cidr_blocks":["0.0.0.0/0"]}]}}}]}
