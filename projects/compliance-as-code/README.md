@@ -66,7 +66,7 @@ These are starting-point cross-references, not a claim that a single Terraform c
 - Pull time from a trusted source and enforce expiry at merge and deployment time.
 - Add policy unit tests, mutation tests, policy versioning, and regression gates.
 - Add organization-specific control mappings, asset criticality, data classification, and compensating-control evidence.
-- Use OIDC and least-privilege AWS roles only when a real deployment workflow is introduced.
+- This lab skips AWS credential/account validation so Terraform can build a plan without cloud credentials; remove those skip flags and use OIDC plus least-privilege roles before any real deployment.
 
 ## What I learned
 A policy that blocks a bad change is only half of compliance engineering. The exception path is part of the control, not an administrative side note. An exception needs a defined scope, accountable owner, reason, approval state, and expiry. Expiry must be enforced by the same automated gate that accepted the exception. Otherwise, temporary risk acceptance quietly becomes permanent.
