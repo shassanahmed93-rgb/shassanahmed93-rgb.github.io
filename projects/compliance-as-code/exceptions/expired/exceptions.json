@@ -1,0 +1,1 @@
+{"exceptions":[{"id":"EXC-2026-001","rule_id":"SSH_WORLD_OPEN","resource":"aws_security_group.admin","owner":"cloud-platform","justification":"Expired migration-window fixture used to demonstrate automatic re-enforcement.","status":"approved","approved_by":"security-reviewer","expires_at":"2026-12-01"}]}
