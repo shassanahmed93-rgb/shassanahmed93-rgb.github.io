@@ -1,5 +1,7 @@
 package main
 
+import future.keywords.in
+
 # Public S3 access protections must be enabled.
 # Indicative mapping: SOC 2 CC6.1; PCI DSS 7.2.
 deny contains msg if {
