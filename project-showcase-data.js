@@ -1,5 +1,27 @@
 window.PORTFOLIO_SLIDES = [
 {
+  "title": "AWS Compliance-as-Code Pipeline",
+  "label": "GRC engineering · Terraform · OPA/Conftest",
+  "summary": "Turn cloud security requirements into executable Rego policies, block insecure infrastructure changes in CI, and enforce expiry on approved exceptions.",
+  "proof": "3 exception lifecycle scenarios · SOC 2 / PCI DSS cross-references · CI evidence",
+  "url": "/projects/compliance-as-code/",
+  "source": "https://github.com/shassanahmed93-rgb/shassanahmed93-rgb.github.io/tree/main/projects/compliance-as-code",
+  "image": "/projects/compliance-as-code/cover.svg",
+  "frames": [
+    "Define a small AWS environment with Terraform and evaluate its plan using Conftest",
+    "Block public access, missing encryption and unrestricted SSH through versioned Rego rules",
+    "Accept a narrow approved exception, then reject the same change when its expiry date passes"
+  ],
+  "media": [
+    {
+      "url": "/projects/compliance-as-code/cover.svg",
+      "label": "Compliance-as-Code pipeline and exception lifecycle"
+    }
+  ],
+  "presentationId": 31
+},
+
+{
   "title": "SOC 2 Audit Evidence Tracker",
   "label": "GRC workflow · Fictional 40-person SaaS",
   "summary": "Coordinate 40 auditor requests, assign owners and deadlines, quality-check evidence packages, and distinguish internal readiness from auditor acceptance.",
