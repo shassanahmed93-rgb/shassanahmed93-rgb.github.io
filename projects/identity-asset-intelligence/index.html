@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Joins an identity provider, GitHub and AWS into one DuckDB model of people, accounts and assets, then runs five access-review checks that only work on the joined data.">
+  <meta property="og:title" content="Identity &amp; Asset Intelligence | Syed Hassan Ahmed">
+  <meta property="og:description" content="Five cross-source access checks over a joined model of people, accounts and cloud assets. Python, DuckDB and Streamlit, with fictional data.">
+  <meta property="og:image" content="https://shassanahmed.space/projects/identity-asset-intelligence/dashboard.jpg">
+  <meta name="theme-color" content="#0a101c">
+  <link rel="canonical" href="https://shassanahmed.space/projects/identity-asset-intelligence/">
+  <link rel="stylesheet" href="/portfolio-mobile.css?v=1">
+  <title>Identity &amp; Asset Intelligence | Syed Hassan Ahmed</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0a101c;--panel:#111a2b;--line:#233350;--text:#dde7f5;--muted:#9aabc4;--cyan:#3fd8ec;--green:#5be3a1;--amber:#ffb454;--red:#ff6b5e}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+    .wrap{width:min(1080px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line);background:#0a101cf2}
+    .top{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:700;color:var(--text)}.nav{display:flex;gap:18px;font-size:14px}
+    main{padding:58px 0 72px}.eyebrow{font:12px ui-monospace,monospace;letter-spacing:1.3px;color:var(--green);text-transform:uppercase}
+    h1{font-size:clamp(38px,6vw,66px);line-height:1.08;letter-spacing:-2px;margin:12px 0 16px}.lead{font-size:19px;color:var(--muted);max-width:770px}
+    .notice{border:1px solid #6a5030;background:#2c2419;color:#f4d8aa;border-radius:9px;padding:14px 18px;margin:26px 0}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:21px}
+    .stat strong{display:block;font-size:32px;line-height:1.2}.stat span,.muted{color:var(--muted);font-size:14px}
+    section{padding:28px 0;border-top:1px solid var(--line)}h2{font-size:25px;line-height:1.25;margin:0 0 12px}h3{font-size:17px;margin:0 0 7px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.card p{color:var(--muted);margin:0}.steps{counter-reset:step;list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .steps li{counter-increment:step;background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:10px}.steps li:before{content:"0" counter(step);display:block;color:var(--green);font:12px ui-monospace,monospace;margin-bottom:8px}
+    figure{margin:0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+    table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+    td code{font:13px ui-monospace,monospace;color:var(--green)}.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+    .links{display:flex;gap:12px;flex-wrap:wrap}.button{display:inline-block;border:1px solid var(--cyan);border-radius:7px;padding:10px 14px;color:var(--cyan)}.button.primary{background:var(--cyan);color:#07141b;font-weight:700}
+    pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px ui-monospace,monospace;color:var(--text)}
+    footer{border-top:1px solid var(--line);padding:24px 0 38px;color:var(--muted);font-size:13px}
+    @media(max-width:680px){.wrap{width:calc(100% - 32px)}.top{align-items:flex-start;flex-direction:column;padding:14px 0}.nav{gap:14px;flex-wrap:wrap}main{padding:38px 0 52px}.stats,.grid{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.stat strong{font-size:29px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a class="brand" href="/">Syed Hassan Ahmed <span class="muted">/ Portfolio</span></a>
+    <nav class="nav" aria-label="Project links"><a href="/">← Portfolio</a><a href="https://github.com/shassanahmed93-rgb/identity-asset-intelligence">Source repository ↗</a></nav>
+  </div></header>
+  <main class="wrap">
+    <p class="eyebrow">Identity governance · Access review · GRC engineering</p>
+    <h1>Identity &amp; Asset Intelligence</h1>
+    <p class="lead">Pulls an identity provider, GitHub and AWS into one database, resolves every account to a person, and runs five access-review checks that no single system can answer on its own.</p>
+    <div class="notice"><strong>Fictional portfolio project.</strong> The demo company, people, accounts and cloud resources are synthetic. Live mode is read-only and intended for developer tenants and accounts you own. No access is changed by the tool.</div>
+    <div class="stats" aria-label="Demo data summary">
+      <div class="stat"><strong>3</strong><span>Sources joined: IdP, GitHub, AWS</span></div>
+      <div class="stat"><strong>56</strong><span>Accounts resolved to 20 people</span></div>
+      <div class="stat"><strong>5</strong><span>Cross-source checks</span></div>
+      <div class="stat"><strong>20</strong><span>Findings with evidence: 6 critical</span></div>
+    </div>
+
+    <section>
+      <figure>
+        <img src="dashboard.jpg" alt="Streamlit dashboard showing finding counts by severity and a list of access findings" width="800" height="537" loading="lazy">
+        <figcaption>The Streamlit dashboard: findings by severity, evidence for each finding, the SQL behind every check, a per-person 360 view and identity coverage.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>Collect users, org members, IAM users and tagged resources (read-only APIs or fictional snapshots)</li>
+        <li>Normalize into people, accounts and assets in DuckDB</li>
+        <li>Resolve each account to a person and record how it matched</li>
+        <li>Run five SQL checks and store findings with JSON evidence</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The five checks</h2>
+      <p class="muted">Each one needs at least two sources joined. That is the point of the project: these questions can't be answered from any one admin console.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>ID</th><th>Check</th><th>Question it answers</th></tr></thead>
+        <tbody>
+          <tr><td><code>IAI-001</code></td><td>Orphaned GitHub admin</td><td>Which GitHub org admins can't be tied to a current employee?</td></tr>
+          <tr><td><code>IAI-002</code></td><td>AWS access drift</td><td>Whose effective AWS privilege differs from what their role entitles them to?</td></tr>
+          <tr><td><code>IAI-003</code></td><td>Ghost accounts</td><td>Which terminated people still have active accounts, and were any used after they left?</td></tr>
+          <tr><td><code>IAI-004</code></td><td>Unowned cloud assets</td><td>Which resources have no owner, an owner who isn't a person, or an owner who has left?</td></tr>
+          <tr><td><code>IAI-005</code></td><td>Privilege mismatch</td><td>Who is admin across platforms without approval, or without MFA?</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>What the demo surfaces</h2>
+      <div class="grid">
+        <article class="card"><h3>Access used after termination</h3><p>A leaver's AWS access key was used 20 days after their termination date. The IdP alone shows them blocked, and AWS alone shows a normal user.</p></article>
+        <article class="card"><h3>Admins nobody owns</h3><p>A legacy bot account holds GitHub org admin with no matching identity, and an untagged AWS admin user has no person behind it.</p></article>
+        <article class="card"><h3>Privilege without approval</h3><p>A Sales employee is a GitHub admin with two-factor authentication disabled. That combination is only visible once department and platform data are joined.</p></article>
+        <article class="card"><h3>Explainable identity matching</h3><p>Every account records its match method (IdP link, email tag, username convention, or service-account owner), so a reviewer can check why a match was made.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Run it</h2>
+      <p class="muted">One command builds the database from the fictional snapshots and opens the dashboard at localhost:8501.</p>
+      <pre>uv run iai up</pre>
+      <div class="links">
+        <a class="button primary" href="https://github.com/shassanahmed93-rgb/identity-asset-intelligence">View source and README ↗</a>
+        <a class="button" href="https://github.com/shassanahmed93-rgb/identity-asset-intelligence/blob/main/docs/data-model.md">Data model ↗</a>
+        <a class="button" href="https://github.com/shassanahmed93-rgb/identity-asset-intelligence/blob/main/src/iai/checks.py">Check SQL ↗</a>
+        <a class="button" href="https://github.com/shassanahmed93-rgb/identity-asset-intelligence/tree/main/data/sample">Fictional sample data ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Python · DuckDB · Streamlit · Fictional data only · Findings are review prompts, not compliance conclusions</div></footer>
+</body>
+</html>

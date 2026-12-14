@@ -117,6 +117,30 @@ const SITE = {
   ],
   "projects": [
 {
+  "slug": "identity-asset-intelligence",
+  "name": "Identity & Asset Intelligence",
+  "subtitle": "IdP, GitHub and AWS joined into one access-review model · Fictional data",
+  "category": "engineering",
+  "tags": ["Identity Governance", "Access Reviews", "AWS IAM", "GitHub", "Auth0", "DuckDB", "Python", "Streamlit"],
+  "summary": "Collects an identity provider, GitHub and AWS into one DuckDB model of people, accounts and assets, then runs five access checks that only work on the joined data.",
+  "points": [
+    "Built read-only collectors for Auth0, the GitHub org API and AWS IAM and resource tagging, with a demo mode that uses fictional snapshots shaped like the real API responses.",
+    "Resolved 56 accounts to 20 people and recorded how each one matched (IdP link, email tag, username convention or service-account owner), so every match can be explained.",
+    "Wrote five cross-source checks (orphaned admins, AWS access drift, ghost accounts, unowned cloud assets, privilege mismatch) that surface 20 findings with JSON evidence in a Streamlit dashboard. 31 automated tests. Findings are review prompts, not compliance conclusions."
+  ],
+  "link": "projects/identity-asset-intelligence/",
+  "presentation": {
+    "id": "identity-asset-intelligence",
+    "kind": "Identity governance · GRC engineering · Fictional data",
+    "summary": "Join identity, code-hosting and cloud data to find access problems no single admin console can show.",
+    "image": "projects/identity-asset-intelligence/dashboard.jpg",
+    "demo": "projects/identity-asset-intelligence/",
+    "study": "https://github.com/shassanahmed93-rgb/identity-asset-intelligence",
+    "metric": "3 sources · 56 accounts · 5 checks · 20 findings",
+    "route": "Collect → Normalize → Resolve identity → Check → Review"
+  }
+},
+{
   "slug": "compliance-as-code",
   "name": "AWS Compliance-as-Code Pipeline",
   "subtitle": "Terraform, OPA/Conftest, GitHub Actions and governed exceptions",

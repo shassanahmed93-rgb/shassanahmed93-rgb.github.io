@@ -1,5 +1,26 @@
 window.PORTFOLIO_SLIDES = [
 {
+  "title": "Identity & Asset Intelligence",
+  "label": "Identity governance · IdP + GitHub + AWS · Fictional data",
+  "summary": "Join an identity provider, GitHub and AWS into one model of people, accounts and assets, then run five access checks that only work on the joined data.",
+  "proof": "56 accounts resolved to 20 people · 5 cross-source checks · 20 findings with evidence · 31 tests",
+  "url": "/projects/identity-asset-intelligence/",
+  "source": "https://github.com/shassanahmed93-rgb/identity-asset-intelligence",
+  "image": "/projects/identity-asset-intelligence/dashboard.jpg",
+  "frames": [
+    "Collect users, org members, IAM users and tagged cloud resources through read-only APIs",
+    "Resolve every account to a person and record how the match was made",
+    "Find ghost accounts, orphaned admins, access drift and unowned assets, each with evidence"
+  ],
+  "media": [
+    {
+      "url": "/projects/identity-asset-intelligence/dashboard.jpg",
+      "label": "Identity & Asset Intelligence findings dashboard"
+    }
+  ],
+  "presentationId": 32
+},
+{
   "title": "AWS Compliance-as-Code Pipeline",
   "label": "GRC engineering · Terraform · OPA/Conftest",
   "summary": "Turn cloud security requirements into executable Rego policies, block insecure infrastructure changes in CI, and enforce expiry on approved exceptions.",
