@@ -133,7 +133,7 @@ const SITE = {
     "id": "identity-asset-intelligence",
     "kind": "Identity governance · GRC engineering · Fictional data",
     "summary": "Join identity, code-hosting and cloud data to find access problems no single admin console can show.",
-    "image": "projects/identity-asset-intelligence/dashboard.jpg",
+    "image": "projects/identity-asset-intelligence/dashboard.png",
     "demo": "projects/identity-asset-intelligence/",
     "study": "https://github.com/shassanahmed93-rgb/identity-asset-intelligence",
     "metric": "3 sources · 56 accounts · 5 checks · 20 findings",

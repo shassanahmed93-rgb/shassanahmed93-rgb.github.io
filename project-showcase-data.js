@@ -6,7 +6,7 @@ window.PORTFOLIO_SLIDES = [
   "proof": "56 accounts resolved to 20 people · 5 cross-source checks · 20 findings with evidence · 31 tests",
   "url": "/projects/identity-asset-intelligence/",
   "source": "https://github.com/shassanahmed93-rgb/identity-asset-intelligence",
-  "image": "/projects/identity-asset-intelligence/dashboard.jpg",
+  "image": "/projects/identity-asset-intelligence/dashboard.png",
   "frames": [
     "Collect users, org members, IAM users and tagged cloud resources through read-only APIs",
     "Resolve every account to a person and record how the match was made",
@@ -14,7 +14,7 @@ window.PORTFOLIO_SLIDES = [
   ],
   "media": [
     {
-      "url": "/projects/identity-asset-intelligence/dashboard.jpg",
+      "url": "/projects/identity-asset-intelligence/dashboard.png",
       "label": "Identity & Asset Intelligence findings dashboard"
     }
   ],
