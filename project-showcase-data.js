@@ -3,7 +3,7 @@ window.PORTFOLIO_SLIDES = [
   "title": "Ask Once",
   "label": "Unified audit · SOC 2 + ISO 27001 + HIPAA · Fictional data",
   "summary": "Turn three audits' request lists into one consolidated request per control owner, with evidence collected once and each auditor given only their own scope.",
-  "proof": "132 requests → 44 asks across 8 owners · 17 next cycle · human-reviewed mapping · 9 tests",
+  "proof": "132 requests → 43 asks across 8 owners · 17 next cycle · human-reviewed mapping · 9 tests",
   "url": "/projects/ask-once/",
   "source": "https://github.com/shassanahmed93-rgb/ask-once",
   "image": "/projects/ask-once/dashboard.png",
