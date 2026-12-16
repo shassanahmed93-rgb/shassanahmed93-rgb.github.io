@@ -4,17 +4,17 @@ const SITE = {
   "lastName": "Ahmed",
   "initials": "SH",
   "avatar": "avatar.jpg",
-  "tagline": "GRC Analyst | IT Risk & Compliance | Information Security | Cloud Security (AWS)",
+  "tagline": "Cloud Security Associate | GRC Engineering | Security Compliance",
   "location": "Karachi, Pakistan",
   "email": "s.hassanahmed93@gmail.com",
   "phone": "+92 333 2124852",
   "linkedin": "https://linkedin.com/in/syed-hassan-ahmed-a333bba2",
   "github": "https://github.com/shassanahmed93-rgb",
-  "resumePdf": "Syed_Hassan_Ahmed_Resume_2026-12-16.pdf",
+  "resumePdf": "Syed_Hassan_Ahmed_Resume_2026-12-17.pdf",
   "summary": [
-    "Governance, Risk & Compliance (GRC) analyst with a 10-year background in regulated broadcast media, now focused on IT risk management, information security compliance, and cloud security.",
+    "Cloud security associate who deploys and hardens client websites on AWS and other cloud hosts, and builds GRC engineering projects independently. Moving into cloud security and GRC engineering after ten years in broadcast journalism.",
     "AWS Certified Cloud Practitioner, Empire Certified GRC Analyst (ECGRC), and CyberExam Certified GRC Practitioner, with training in ISO/IEC 27001:2022 Implementation, ISO/IEC 27701 (Lead Auditor), SOC 2, NIST CSF 2.0, NIST RMF, and PCI DSS 4.0.1.",
-    "Created a GRC portfolio project covering an ISO 31000 risk register, ISMS scope, ISO 27001 Annex A control mapping, security policies, and a GDPR privacy gap assessment. Brings a decade of applied governance experience from a regulated industry: writing and enforcing SOPs, making risk-based decisions under legal and regulatory exposure, managing incident escalation, and briefing executives and regulators."
+    "The projects on this site are self-directed: built independently with fictional or public data to practise compliance automation, risk assessment and control mapping across ISO/IEC 27001:2022, SOC 2 and NIST CSF 2.0. They are not paid GRC engagements or real audits. From the newsroom I bring verification habits, SOP writing, deadline discipline and clear incident escalation."
   ],
   "seeking": [
     "GRC Analyst",
@@ -33,7 +33,8 @@ const SITE = {
           "title": "Cloud Security Associate (Remote)",
           "dates": "",
           "points": [
-            "Deploy client websites and web applications securely on AWS, Hostinger and other cloud hosting platforms, from first build through go-live.",
+            "Deployed and supported 7 websites across cloud hosting environments, contributing to deployment, configuration, and operational reliability.",
+      "Deploy client websites and web applications securely on AWS, Hostinger and other cloud hosting platforms, from first build through go-live.",
             "Harden each deployment before launch: TLS certificates, least-privilege access for hosting, DNS and admin panels, multi-factor authentication, and secure handling of credentials and secrets.",
             "Configure backups and check that sites can be restored, and keep hosting, CMS and plugin versions patched.",
             "Review cloud and hosting settings for exposed services, open ports and public storage, and fix findings with the development team before release.",

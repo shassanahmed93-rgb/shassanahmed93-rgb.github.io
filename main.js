@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 const list = (items) => `<ul class="bullets">${items.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
 
 function render(d) {
-  document.title = `${d.firstName} ${d.lastName} | GRC Analyst`;
+  document.title = `${d.firstName} ${d.lastName} | Cloud Security & GRC Engineering`;
 
   $("avatar").innerHTML = d.avatar
     ? `<img src="${esc(d.avatar)}" alt="${esc(d.firstName)} ${esc(d.lastName)}">`
