@@ -14,7 +14,7 @@ const SITE = {
   "summary": [
     "Cloud security associate who deploys and hardens client websites on AWS and other cloud hosts, and builds GRC engineering projects independently. Moving into cloud security and GRC engineering after ten years in broadcast journalism.",
     "AWS Certified Cloud Practitioner, Empire Certified GRC Analyst (ECGRC), and CyberExam Certified GRC Practitioner, with training in ISO/IEC 27001:2022 Implementation, ISO/IEC 27701 (Lead Auditor), SOC 2, NIST CSF 2.0, NIST RMF, and PCI DSS 4.0.1.",
-    "The projects on this site are self-directed: built independently with fictional or public data to practise compliance automation, risk assessment and control mapping across ISO/IEC 27001:2022, SOC 2 and NIST CSF 2.0. They are not paid GRC engagements or real audits. From the newsroom I bring verification habits, SOP writing, deadline discipline and clear incident escalation."
+    "The projects on this site are personal projects I built on my own, with fictional or public data, to practise compliance automation, risk assessment and control mapping across ISO/IEC 27001:2022, SOC 2 and NIST CSF 2.0. No company or client paid for them, none is a real audit, and the source is open on GitHub (except GRC Sentinel, which is private). From the newsroom I bring verification habits, SOP writing, deadline discipline and clear incident escalation."
   ],
   "seeking": [
     "GRC Analyst",
