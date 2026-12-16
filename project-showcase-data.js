@@ -1,5 +1,26 @@
 window.PORTFOLIO_SLIDES = [
 {
+  "title": "Ask Once",
+  "label": "Unified audit · SOC 2 + ISO 27001 + HIPAA · Fictional data",
+  "summary": "Turn three audits' request lists into one consolidated request per control owner, with evidence collected once and each auditor given only their own scope.",
+  "proof": "132 requests → 44 asks across 8 owners · 17 next cycle · human-reviewed mapping · 9 tests",
+  "url": "/projects/ask-once/",
+  "source": "https://github.com/shassanahmed93-rgb/ask-once",
+  "image": "/projects/ask-once/dashboard.png",
+  "frames": [
+    "Map 132 auditor requests to a 56-item shared evidence catalog, Claude first, a person second",
+    "Compile one evidence contract per item that satisfies every audit's period, scope and retention",
+    "Send each owner one packet, and slice shared populations so no auditor sees out-of-scope systems"
+  ],
+  "media": [
+    {
+      "url": "/projects/ask-once/dashboard.png",
+      "label": "Ask Once unified audit report"
+    }
+  ],
+  "presentationId": 33
+},
+{
   "title": "Identity & Asset Intelligence",
   "label": "Identity governance · IdP + GitHub + AWS · Fictional data",
   "summary": "Join an identity provider, GitHub and AWS into one model of people, accounts and assets, then run five access checks that only work on the joined data.",

@@ -141,6 +141,30 @@ const SITE = {
   }
 },
 {
+  "slug": "ask-once",
+  "name": "Ask Once",
+  "subtitle": "Unified audit requests for SOC 2, ISO 27001 and HIPAA · Fictional data",
+  "category": "assurance",
+  "tags": ["Unified Audit", "SOC 2", "ISO 27001", "HIPAA", "Evidence Reuse", "Claude", "Python"],
+  "summary": "Maps 132 auditor requests from three concurrent audits to one evidence catalog and sends each control owner a single consolidated request: 44 asks across 8 owners, 17 next cycle.",
+  "points": [
+    "Wrote three request lists in each auditor's own phrasing and mapped them to a 56-item shared evidence catalog. Claude does the first pass; deterministic checks flag low-confidence, wrong-shape and generic-for-ePHI mappings for human review, and a correction counts only once a named reviewer accepts it.",
+    "Compiled an evidence contract per item: the widest population window, a snapshot date inside every audit period, HIPAA's 6-year retention and every field any auditor asked for, so one pull passes all three audits.",
+    "Showed the scope risk of reuse: one terminations export holds a 57-hour late revocation in an ePHI system outside SOC 2 scope. Ask Once collects once and gives each auditor only their own slice. Standard-library Python, 9 tests."
+  ],
+  "link": "projects/ask-once/",
+  "presentation": {
+    "id": "ask-once",
+    "kind": "Unified audit program · GRC operations · Fictional data",
+    "summary": "Collect evidence once, ask each owner once, and give each auditor only what is in their scope.",
+    "image": "projects/ask-once/dashboard.png",
+    "demo": "projects/ask-once/",
+    "study": "https://github.com/shassanahmed93-rgb/ask-once",
+    "metric": "132 requests → 44 asks · 8 owners · 17 next cycle",
+    "route": "Request lists → Claude first pass → Human review → Contracts → Owner packets"
+  }
+},
+{
   "slug": "compliance-as-code",
   "name": "AWS Compliance-as-Code Pipeline",
   "subtitle": "Terraform, OPA/Conftest, GitHub Actions and governed exceptions",

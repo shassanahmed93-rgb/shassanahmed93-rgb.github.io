@@ -5,12 +5,12 @@
   else root.RedesignCore = api;
 })(typeof self !== "undefined" ? self : this, function () {
   var FEATURED_IDS = [
+    "ask-once",
     "identity-asset-intelligence",
     "compliance-as-code",
     "soc2-audit-evidence-tracker",
     "ai-governance",
-    "assurance",
-    "vendor-risk"
+    "assurance"
   ];
 
   var LABELS = {
