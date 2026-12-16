@@ -10,7 +10,7 @@ const SITE = {
   "phone": "+92 333 2124852",
   "linkedin": "https://linkedin.com/in/syed-hassan-ahmed-a333bba2",
   "github": "https://github.com/shassanahmed93-rgb",
-  "resumePdf": "Syed_Hassan_Ahmed_Resume_2026-11-09.pdf",
+  "resumePdf": "Syed_Hassan_Ahmed_Resume_2026-12-16.pdf",
   "summary": [
     "Governance, Risk & Compliance (GRC) analyst with a 10-year background in regulated broadcast media, now focused on IT risk management, information security compliance, and cloud security.",
     "AWS Certified Cloud Practitioner, Empire Certified GRC Analyst (ECGRC), and CyberExam Certified GRC Practitioner, with training in ISO/IEC 27001:2022 Implementation, ISO/IEC 27701 (Lead Auditor), SOC 2, NIST CSF 2.0, NIST RMF, and PCI DSS 4.0.1.",
@@ -30,18 +30,14 @@ const SITE = {
       "description": "Cloud-based digital media company delivering animation production, website development, and PPC advertising services.",
       "roles": [
         {
-          "title": "GRC Analyst (Remote)",
+          "title": "Cloud Security Associate (Remote)",
           "dates": "",
           "points": [
-            "Lead governance, risk, and compliance activities for a cloud-hosted creative and digital marketing environment, focusing on client information, campaign data, and production workflows.",
-            "Assess risks across cloud infrastructure, web applications, and project delivery; maintain a risk register with likelihood and impact scoring, treatment plans, and accountable owners.",
-            "Review customer-database access and data handling practices, supporting least privilege, data classification, encryption requirements, and retention standards.",
-            "Perform gap assessments against ISO/IEC 27001:2022, NIST CSF 2.0, and SOC 2; map overlapping controls to support consistent implementation and client security questionnaires.",
-            "Develop and maintain policies and procedures covering access control, incident response, acceptable use, and data protection.",
-            "Assess vendors, SaaS tools, advertising platforms, and freelancers that handle client or project data; document findings and track remediation.",
-            "Support privacy compliance activities relating to GDPR, CCPA, and applicable US state privacy requirements, including data mapping and processing records.",
-            "Coordinate evidence collection, internal reviews, and corrective-action tracking; communicate risk and compliance priorities to leadership.",
-            "Deliver role-relevant security awareness guidance and work with creative, development, and marketing teams to prioritize cloud security findings and remediation."
+            "Deploy client websites and web applications securely on AWS, Hostinger and other cloud hosting platforms, from first build through go-live.",
+            "Harden each deployment before launch: TLS certificates, least-privilege access for hosting, DNS and admin panels, multi-factor authentication, and secure handling of credentials and secrets.",
+            "Configure backups and check that sites can be restored, and keep hosting, CMS and plugin versions patched.",
+            "Review cloud and hosting settings for exposed services, open ports and public storage, and fix findings with the development team before release.",
+            "Document hosting and access setups for each client so configurations can be reviewed and handed over."
           ]
         }
       ]
@@ -727,6 +723,37 @@ const SITE = {
     },
   ],
   "certifications": [
+    {
+      "name": "Certified GRC Engineer – Auditor Specialty (CGE-AUD)",
+      "issuer": "GRC Engineering Club · Dec 2026",
+      "id": "cgeaud-c7a363c4-b451-1db6-2b16-cf1d2bcdbd32",
+      "featured": true
+    },
+    {
+      "name": "Certified GRC Engineer – Foundations (CGE-F)",
+      "issuer": "GRC Engineering Club · Dec 2026",
+      "id": "cgefoundations-30bf729c-2532-a07f-68a7-8ed7469c89e6"
+    },
+    {
+      "name": "IIAS Certificate in AI Security Fundamentals",
+      "issuer": "International Initiative for Augmented Security · Nov 2026",
+      "id": "IIAS-AISF-U4BV-48R7"
+    },
+    {
+      "name": "Zero Touch API Governance",
+      "issuer": "AI Security University · Nov 2026",
+      "id": "e5ac9eb5-8dc6-4b33-a1ca-ce24db1f4ecb"
+    },
+    {
+      "name": "Certified PISF Associate",
+      "issuer": "National CERT, Government of Pakistan · Nov 2026",
+      "id": "PKC-mqiT4Hpjx1"
+    },
+    {
+      "name": "Generative AI for Cybersecurity Professionals",
+      "issuer": "Empire Cybersecurity · Nov 2026",
+      "id": "M3TK-2E54-6Q6Z-8GQQ"
+    },
     {
       "name": "AWS Certified Cloud Practitioner (CLF-C02)",
       "issuer": "Amazon Web Services (AWS)",
