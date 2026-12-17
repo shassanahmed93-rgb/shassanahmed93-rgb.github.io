@@ -13,7 +13,7 @@ p{margin:0 0 5px}
 ul{margin:0 0 4px;padding-left:15px}
 li{margin:0 0 3px}
 .small{font-size:9.3pt}
-.proj{font-weight:700;margin:6px 0 2px}
+.proj{font-weight:700;margin:6px 0 2px;break-after:avoid;page-break-after:avoid}
 .proj span{font-weight:400}
 a{color:inherit;text-decoration:none}
 </style></head><body>
@@ -26,7 +26,7 @@ a{color:inherit;text-decoration:none}
 
 <h2>Core Skills</h2>
 <p><b>Cloud &amp; hosting:</b> AWS (IAM, EC2, ECR, EKS, RDS, VPC, Secrets Manager) • Hostinger • TLS/DNS • Terraform • Docker • GitHub Actions (OIDC) • Linux<br>
-<b>GRC engineering:</b> Python • SQL/DuckDB • JSON Schema • OPA/Rego • OSCAL • Streamlit • control mapping • evidence management • access reviews<br>
+<b>GRC engineering:</b> Python • SQL/DuckDB • JSON Schema • OPA/Rego • OSCAL • Streamlit • Trivy • control mapping • evidence management • access reviews<br>
 <b>Frameworks (applied in projects):</b> ISO/IEC 27001:2022 • SOC 2 • NIST CSF 2.0 • NIST SP 800-53 • HIPAA Security Rule • NIST AI RMF</p>
 
 <h2>Professional Experience</h2>
@@ -60,6 +60,8 @@ a{color:inherit;text-decoration:none}
 <li>Wrote five cross-source SQL checks (orphaned GitHub admins, AWS access drift, ghost accounts, unowned assets, cross-platform privilege mismatch) producing 20 findings with JSON evidence in a Streamlit dashboard; Docker; 31 tests.</li>
 <li>Runs on fictional sample data. Live Auth0 and GitHub paths are tested against mocked API responses; the AWS live path has not yet been run against a real account.</li>
 </ul>
+<p class="proj">Proof of Fix | <span><a href="https://github.com/shassanahmed93-rgb/proof-of-fix">github.com/shassanahmed93-rgb/proof-of-fix</a></span></p>
+<ul><li>FedRAMP-style continuous monitoring pipeline: AWS inventory to an Integrated Inventory Workbook, Trivy scans to POA&amp;M items with severity-based due dates, OSCAL-shaped export. Closes an item only when a trusted scan of the deployed asset proves the fix; failed scans, wrong images and stale scanner data stay open as unverified (5 wrong closures avoided in a 3-day demo). Hash-chained evidence ledger; 11 tests.</li></ul>
 <p class="proj">AWS Journal API | <span><a href="https://github.com/shassanahmed93-rgb/journal-starter">github.com/shassanahmed93-rgb/journal-starter</a></span></p>
 <ul><li>Deployed a FastAPI/PostgreSQL API to AWS with Terraform on EKS behind an ALB with TLS; GitHub Actions CI/CD with OIDC (no long-lived keys), RDS in private subnets, Secrets Manager and OpenTelemetry. Verified live, then torn down to avoid cost.</li></ul>
 <p class="proj">Compliance-as-Code &amp; Multi-Framework Control Engineering | <span><a href="https://github.com/shassanahmed93-rgb/multi-framework-control-engineering">github.com/shassanahmed93-rgb/multi-framework-control-engineering</a></span></p>
@@ -67,7 +69,7 @@ a{color:inherit;text-decoration:none}
 <p class="proj">GRC Sentinel | <span>private repository; walkthrough at <a href="https://shassanahmed.space/projects/grc-sentinel/">shassanahmed.space</a></span></p>
 <ul><li>GRC web application linking risk scoring (inherent vs residual, appetite thresholds), SHA-256-verified evidence, audit workpapers, findings and remediation tracking.</li></ul>
 <p class="proj">Other portfolio work | <span><a href="https://shassanahmed.space">shassanahmed.space</a></span></p>
-<ul><li>OSCAL SSP for 21 NIST 800-53 controls, ISO 27001 risk register and policies, vendor risk assessment, incident tabletop, and NIST AI RMF governance case.</li></ul>
+<ul><li>OSCAL SSP (21 NIST 800-53 controls), ISO 27001 risk register, vendor risk, incident tabletop, NIST AI RMF case.</li></ul>
 
 <h2>Certifications &amp; Professional Training</h2>
 <p><b>Recent:</b> Certified GRC Engineer – Auditor Specialty (CGE-AUD) and Foundations (CGE-F), GRC Engineering Club • Certified PISF Associate, National CERT, Government of Pakistan • IIAS Certificate in AI Security Fundamentals • Zero Touch API Governance, AI Security University • Generative AI for Cybersecurity Professionals, Empire Cybersecurity</p>

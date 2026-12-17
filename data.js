@@ -162,6 +162,30 @@ const SITE = {
   }
 },
 {
+  "slug": "proof-of-fix",
+  "name": "Proof of Fix",
+  "subtitle": "FedRAMP continuous monitoring: inventory, Trivy scans and POA&M · Fictional data",
+  "category": "engineering",
+  "tags": ["FedRAMP", "Continuous Monitoring", "POA&M", "Trivy", "AWS", "OSCAL", "Python"],
+  "summary": "A daily ConMon pipeline that builds the inventory workbook, reads Trivy scans and updates the POA&M, but closes an item only when a trusted scan of the deployed asset proves the fix.",
+  "points": [
+    "Built the daily run: AWS inventory to a FedRAMP-style Integrated Inventory Workbook, Trivy JSON scans to POA&M items with due dates set by severity (30/90/180 days), and an OSCAL-shaped POA&M export.",
+    "Wrote closure rules that refuse to treat a missing finding as fixed: a failed scan, a scan of an image that is not deployed, a stale vulnerability database or an unchanged package version keeps the item open as unverified. Over a 3-day demo it avoided 5 wrong closures and closed 6 with evidence.",
+    "Made each day's evidence tamper-evident with a hash-chained ledger and byte-identical reruns. Standard-library Python, 11 tests. Live AWS and Trivy paths are written but not yet run against a real account."
+  ],
+  "link": "projects/proof-of-fix/",
+  "presentation": {
+    "id": "proof-of-fix",
+    "kind": "Continuous monitoring · GRC engineering · Fictional data",
+    "summary": "Close a POA&M item only when the evidence proves the fix, not when a finding goes missing.",
+    "image": "projects/proof-of-fix/dashboard.png",
+    "demo": "projects/proof-of-fix/",
+    "study": "https://github.com/shassanahmed93-rgb/proof-of-fix",
+    "metric": "3 days · 6 closed with proof · 5 wrong closures avoided",
+    "route": "Inventory → Scan trust check → POA&M → Evidence ledger"
+  }
+},
+{
   "slug": "compliance-as-code",
   "name": "AWS Compliance-as-Code Pipeline",
   "subtitle": "Terraform, OPA/Conftest, GitHub Actions and governed exceptions",

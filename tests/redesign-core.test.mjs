@@ -20,8 +20,8 @@ const core = require("../redesign-core.js");
 test("categoryFilters lists every category in the data, all first", () => {
   const filters = core.categoryFilters(SITE.projects);
   assert.deepEqual(filters.map(f => f.key), ["all", "engineering", "assurance", "governance", "security", "practice", "cloud"]);
-  assert.equal(filters[0].count, 24);
-  assert.equal(filters.slice(1).reduce((n, f) => n + f.count, 0), 24);
+  assert.equal(filters[0].count, 25);
+  assert.equal(filters.slice(1).reduce((n, f) => n + f.count, 0), 25);
   assert.equal(filters.find(f => f.key === "engineering").label, "GRC engineering");
 });
 
