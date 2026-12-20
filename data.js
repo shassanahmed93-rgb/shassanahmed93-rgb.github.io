@@ -162,6 +162,30 @@ const SITE = {
   }
 },
 {
+  "slug": "sox-change-control-testing",
+  "name": "SOX Change-Control Testing",
+  "subtitle": "SOX 404 ITGC program change, full-population test on GitHub · Fictional data",
+  "category": "engineering",
+  "tags": ["SOX 404", "ITGC", "Change Management", "IT Audit", "GitHub API", "Python"],
+  "summary": "A test of the SOX program-change control that checks every change to main, not a sample, and packages the evidence an IT auditor asks for: narrative, population with completeness proof, results per attribute, exceptions and a workpaper.",
+  "points": [
+    "Wrote the control narrative (objective, owner, attributes, population, full-population sampling, emergency-change procedure, exception handling) from the same settings the test uses, so the documented and tested control cannot drift.",
+    "Built the population from main's first-parent history and reconciled it to the merged-PR list, so direct pushes cannot hide. Tests flag self-approval by co-authors, dismissed or stale approvals, admin merges without review, and emergency changes labelled after merge or not reviewed within 2 business days.",
+    "On a fictional repo with 19 changes it found all 10 seeded exceptions. Standard-library Python, 13 tests, deterministic output with a SHA-256 manifest; optional read-only live mode against a repo I own."
+  ],
+  "link": "projects/sox-change-control-testing/",
+  "presentation": {
+    "id": "sox-change-control-testing",
+    "kind": "IT audit · SOX ITGC · Fictional data",
+    "summary": "Test every change to production for independent approval, and make the population provably complete.",
+    "image": "projects/sox-change-control-testing/dashboard.png",
+    "demo": "projects/sox-change-control-testing/",
+    "study": "https://github.com/shassanahmed93-rgb/sox-change-control-testing",
+    "metric": "19 changes · 100% tested · 10 exceptions found",
+    "route": "GitHub API → Population + reconciliation → Attribute tests → Workpaper"
+  }
+},
+{
   "slug": "proof-of-fix",
   "name": "Proof of Fix",
   "subtitle": "FedRAMP continuous monitoring: inventory, Trivy scans and POA&M · Fictional data",
