@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUI Enclave: SSP vs Configuration | Syed Hassan Ahmed</title>
+<meta name="description" content="Checks a NIST SP 800-171 SSP against a Microsoft365DSC export of the Microsoft 365 enclave, maps evidence to 800-171A objectives and decides which side is wrong. Fictional data.">
+<meta property="og:title" content="CUI Enclave: SSP vs Configuration | Syed Hassan Ahmed">
+<meta property="og:description" content="19 SSP statements checked against the tenant, 27 assessment objectives mapped, 3 mismatches resolved. Fictional data.">
+<meta property="og:image" content="https://shassanahmed.space/projects/cui-enclave-ssp-alignment/dashboard.png">
+<meta name="theme-color" content="#0b1424">
+<link rel="canonical" href="https://shassanahmed.space/projects/cui-enclave-ssp-alignment/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1424;--panel:#19283c;--panel-2:#21344d;--line:#435675;--text:#f2f5fb;--muted:#b9c8dc;--accent:#82b5ff;--ink:#0a1c36;--ok:#8fdcb0;--no:#ff9a8f;--doc:#f2cd7a;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--head:"Space Grotesk",var(--sans);--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 84% 0%,#182b45 0,transparent 36rem),var(--bg);color:var(--text);font:16px/1.65 var(--sans)}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#0b1424f5;position:sticky;top:0;z-index:5}
+.top{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:15px}
+.top a{text-decoration:none}.brand{font:600 16px var(--head);color:var(--text)}.top nav{display:flex;gap:22px}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.02em}
+.hero{padding:56px 0 8px}.hero h1{font-size:clamp(36px,5.6vw,62px);line-height:1.05;margin:0 0 18px;max-width:16ch}
+.lead{font-size:19px;color:var(--muted);max-width:64ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin:26px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.facts b{color:var(--text);font:600 22px var(--head);margin-right:6px}
+.gaps{display:grid;gap:16px;margin-top:38px}
+.gap{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--no);border-radius:14px;padding:22px 24px}
+.gap.ssp{border-left-color:var(--doc)}
+.gap .req{margin:0 0 12px;color:var(--muted);font-size:14px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:10px;overflow:hidden;background:var(--line)}
+.vs>div{background:#152338;padding:14px 16px}
+.vs span{display:block;color:var(--muted);font-size:13px}.vs b{display:block;font:600 18px/1.35 var(--head);margin:2px 0 6px}
+.vs code{font:13px var(--mono);color:var(--muted);word-break:break-all}
+.vs>div:last-child b{color:var(--no)}.gap.ssp .vs>div:last-child b{color:var(--doc)}
+.verdict{font:600 17px var(--head);margin:16px 0 4px}.gap.ssp .verdict{color:var(--doc)}.gap.cfg .verdict{color:var(--no)}
+.gap>p:last-child{margin:0;color:var(--muted);max-width:80ch}
+section{padding:56px 0 8px}section h2{font-size:clamp(24px,3vw,30px);margin:0 0 12px}
+section>p,.cols p{color:var(--muted);max-width:68ch}
+.map{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:20px}
+.req-row{display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid #2c3d57}
+.req-row:last-child{border:0}.rq b{font:600 15px var(--head);margin-right:8px}.rq span{color:var(--muted);font-size:14px}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.cell{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;font:600 14px var(--mono);background:#152338;color:var(--muted);cursor:help}
+.cell.ok{background:#1d3b33;color:var(--ok)}.cell.no{background:#4a2430;color:var(--no)}.cell.doc{background:#45391d;color:var(--doc)}
+.cell.man{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;padding:0;list-style:none;color:var(--muted);font-size:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;margin-top:18px}.cols h3{font-size:18px;margin:0 0 6px}.cols p{margin:0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px;padding:0;list-style:none;counter-reset:s}
+.flow li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;counter-increment:s}
+.flow li b{display:block;font:600 16px var(--head);margin-bottom:4px}.flow li b:before{content:counter(s) ". ";color:var(--accent)}
+.flow li span{color:var(--muted);font-size:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid var(--accent);font-weight:600;text-decoration:none}.btn.p{background:var(--accent);color:var(--ink)}
+.note{margin:56px 0 0;padding:22px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:820px){.vs,.cols{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.req-row{grid-template-columns:1fr}.top nav a:first-child{display:none}}
+</style></head><body>
+<header><div class="wrap top"><a class="brand" href="/">Syed Hassan Ahmed</a><nav><a href="/#projects">All projects</a><a href="https://github.com/shassanahmed93-rgb/cui-enclave-ssp-alignment">Code on GitHub</a></nav></div></header>
+<main class="wrap">
+<div class="hero">
+<h1>Does the SSP describe the tenant?</h1>
+<p class="lead">A NIST SP 800-171 System Security Plan makes claims about a Microsoft 365 enclave. This project checks each claim against a Microsoft365DSC export of the tenant, maps the evidence to the 800-171A assessment objectives, and records which side is wrong when they disagree. The company and tenant are fictional.</p>
+<ul class="facts"><li><b>19</b>SSP statements checked</li><li><b>16</b>match the tenant</li><li><b>3</b>mismatches resolved</li><li><b>27</b>800-171A objectives mapped</li></ul>
+<div class="gaps"><article class="gap ssp">
+<p class="req">3.1.1 · CUI-01 Require MFA and compliant device</p>
+<div class="vs"><div><span>SSP says</span><b>No users or groups are excluded from this policy</b><code>ExcludeGroups = empty</code></div>
+<div><span>Tenant has</span><b>BreakGlass-Admins</b><code>ExcludeGroups</code></div></div>
+<p class="verdict">Change the SSP. The tenant is right.</p>
+<p>The tenant is right. The group BreakGlass-Admins is excluded from CUI-01 on purpose: two cloud-only emergency access accounts that keep the tenant reachable if Conditional Access or MFA fails. Microsoft recommends this. Removing the exclusion to match the SSP would create an availability risk, so the SSP changes.</p></article><article class="gap cfg">
+<p class="req">3.1.2 · CUI-02 Block legacy authentication</p>
+<div class="vs"><div><span>SSP says</span><b>CUI-02 Block legacy authentication is enforced</b><code>State = enabled</code></div>
+<div><span>Tenant has</span><b>enabledForReportingButNotEnforced</b><code>State</code></div></div>
+<p class="verdict">Fix the tenant. The SSP is right.</p>
+<p>The SSP is right. CUI-02 was left in report-only mode after a pilot, so legacy authentication is logged but not blocked. The SSP describes the intended control; the tenant must change. Until it does, 3.1.2[b] is not met and goes on the POA&amp;M.</p></article><article class="gap cfg">
+<p class="req">3.1.11 · CUI-03 Session controls</p>
+<div class="vs"><div><span>SSP says</span><b>sign in again every 8 hours</b><code>SignInFrequencyValue = 8</code></div>
+<div><span>Tenant has</span><b>12</b><code>SignInFrequencyValue</code></div></div>
+<p class="verdict">Fix the tenant. The SSP is right.</p>
+<p>The SSP is right. Sign-in frequency is 12 hours, not 8. A 12-hour value would also be defensible, but the SSP is what was assessed and agreed, so the tenant returns to 8 hours rather than the SSP quietly following the drift.</p></article></div>
+</div>
+
+<section>
+<h2>Every objective, and what proves it</h2>
+<p>Each square is one 800-171A assessment objective for the 8 requirements. Hover a square for its determination statement. A configuration export proves "implemented"; objectives about something being "defined" are met by the SSP itself, and some need evidence no export holds.</p>
+<div class="map"><div class="req-row"><div class="rq"><b>3.1.1</b><span>Authorized access</span></div><div class="cells"><span class="cell ok" title="3.1.1[a]: authorized users are identified | Met (configuration)">a</span><span class="cell def" title="3.1.1[b]: processes acting on behalf of authorized users are identified | Documented in SSP">b</span><span class="cell ok" title="3.1.1[c]: devices (and other systems) authorized to connect are identified | Met (configuration)">c</span><span class="cell doc" title="3.1.1[d]: system access is limited to authorized users | Met in tenant; SSP inaccurate (edit proposed)">d</span><span class="cell def" title="3.1.1[e]: system access is limited to processes acting on behalf of authorized users | Documented in SSP">e</span><span class="cell ok" title="3.1.1[f]: system access is limited to authorized devices | Met (configuration)">f</span></div></div><div class="req-row"><div class="rq"><b>3.1.2</b><span>Permitted functions</span></div><div class="cells"><span class="cell def" title="3.1.2[a]: the types of transactions and functions authorized users are permitted to execute are defined | Documented in SSP">a</span><span class="cell no" title="3.1.2[b]: system access is limited to the defined types of transactions and functions | Not met: configuration differs from SSP">b</span></div></div><div class="req-row"><div class="rq"><b>3.1.8</b><span>Failed logons</span></div><div class="cells"><span class="cell def" title="3.1.8[a]: the means of limiting unsuccessful logon attempts is defined | Documented in SSP">a</span><span class="cell ok" title="3.1.8[b]: the defined means of limiting unsuccessful logon attempts is implemented | Met (configuration) + manual evidence required">b</span></div></div><div class="req-row"><div class="rq"><b>3.1.10</b><span>Session lock</span></div><div class="cells"><span class="cell def" title="3.1.10[a]: the period of inactivity after which the system initiates a session lock is defined | Documented in SSP">a</span><span class="cell ok" title="3.1.10[b]: access to the system and viewing of data is prevented by initiating a session lock after the defined period | Met (configuration)">b</span><span class="cell man" title="3.1.10[c]: previously visible information is concealed via a pattern-hiding display after the defined period | Manual evidence required">c</span></div></div><div class="req-row"><div class="rq"><b>3.1.11</b><span>Session termination</span></div><div class="cells"><span class="cell def" title="3.1.11[a]: conditions requiring a user session to terminate are defined | Documented in SSP">a</span><span class="cell no" title="3.1.11[b]: a user session is automatically terminated after any of the defined conditions occur | Not met: configuration differs from SSP">b</span></div></div><div class="req-row"><div class="rq"><b>3.1.12</b><span>Remote access</span></div><div class="cells"><span class="cell def" title="3.1.12[a]: remote access sessions are permitted | Documented in SSP">a</span><span class="cell ok" title="3.1.12[b]: the types of permitted remote access are identified | Met (configuration)">b</span><span class="cell no" title="3.1.12[c]: remote access sessions are controlled | Not met: configuration differs from SSP">c</span><span class="cell ok" title="3.1.12[d]: remote access sessions are monitored | Met (configuration) + manual evidence required">d</span></div></div><div class="req-row"><div class="rq"><b>3.3.1</b><span>Audit records</span></div><div class="cells"><span class="cell def" title="3.3.1[a]: audit logs needed to monitor, analyze, investigate and report unauthorized activity are specified | Documented in SSP">a</span><span class="cell def" title="3.3.1[b]: the content of audit records needed to support that is defined | Documented in SSP">b</span><span class="cell ok" title="3.3.1[c]: audit records are created (generated) | Met (configuration)">c</span><span class="cell ok" title="3.3.1[d]: audit records, once created, contain the defined content | Met (configuration)">d</span><span class="cell def" title="3.3.1[e]: retention requirements for audit records are defined | Documented in SSP">e</span><span class="cell man" title="3.3.1[f]: audit records are retained as defined | Manual evidence required">f</span></div></div><div class="req-row"><div class="rq"><b>3.3.2</b><span>User traceability</span></div><div class="cells"><span class="cell def" title="3.3.2[a]: the content of audit records needed to uniquely trace actions to users is defined | Documented in SSP">a</span><span class="cell ok" title="3.3.2[b]: audit records, once created, contain the defined content | Met (configuration)">b</span></div></div>
+<ul class="legend"><li><i style="background:#1d3b33"></i>10 met by configuration</li><li><i style="background:#4a2430"></i>3 not met</li><li><i style="background:#45391d"></i>1 met, SSP inaccurate</li><li><i style="box-shadow:inset 0 0 0 1px #82b5ff"></i>2 manual evidence only</li><li><i style="background:#152338"></i>11 defined in the SSP</li></ul>
+</div>
+</section>
+
+<section>
+<h2>How it works</h2>
+<ol class="flow">
+<li><b>SSP excerpt</b><span>8 access control and audit requirements, written as testable claims</span></li>
+<li><b>Configure in code</b><span>Conditional Access, Intune and Exchange audit settings as a Microsoft365DSC configuration</span></li>
+<li><b>Export and compare</b><span>Read-only export, parsed without running PowerShell, checked claim by claim</span></li>
+<li><b>Map and decide</b><span>Evidence to 800-171A objectives, and a recorded decision for each mismatch</span></li>
+</ol>
+</section>
+
+<section>
+<h2>What I learned</h2>
+<div class="cols">
+<div><h3>A mismatch does not say which side is wrong</h3><p>Making the tenant match the document would have removed emergency access. Making the document match the tenant would have approved drift nobody agreed to. So the tool detects, and a person decides.</p></div>
+<div><h3>Report-only is the most dangerous state</h3><p>The legacy-auth policy had the right name and settings. Only its state showed it blocked nothing. Every policy's state belongs in a configuration review.</p></div>
+<div><h3>Missing must never mean pass</h3><p>A renamed policy should not make its checks disappear. Every claim produces a result, including "missing".</p></div>
+<div><h3>Not every objective is configuration</h3><p>Many objectives are met by the SSP defining something, and some need evidence like a log review record. An export is strong evidence, but it is not the whole assessment.</p></div>
+</div>
+<div class="cta"><a class="btn p" href="https://github.com/shassanahmed93-rgb/cui-enclave-ssp-alignment">View the code on GitHub</a><a class="btn" href="/#projects">Back to all projects</a></div>
+</section>
+<p class="note">Personal portfolio project. Standard-library Python and Microsoft365DSC scripts. The demo export is fictional and hand-written in Microsoft365DSC's format; the scripts have not yet been run against a real tenant.</p>
+</main></body></html>

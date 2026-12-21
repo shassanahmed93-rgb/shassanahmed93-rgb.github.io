@@ -162,6 +162,30 @@ const SITE = {
   }
 },
 {
+  "slug": "cui-enclave-ssp-alignment",
+  "name": "CUI Enclave: SSP vs Configuration",
+  "subtitle": "NIST SP 800-171 SSP checked against a Microsoft 365 tenant export · Fictional data",
+  "category": "engineering",
+  "tags": ["NIST 800-171", "800-171A", "CMMC", "Microsoft365DSC", "Conditional Access", "Intune", "Python"],
+  "summary": "Checks each claim in a NIST 800-171 System Security Plan against a Microsoft365DSC export of the Microsoft 365 enclave, maps the evidence to 800-171A assessment objectives, and records which side is wrong when they disagree.",
+  "points": [
+    "Wrote an SSP excerpt for 8 access control and audit requirements and turned it into 19 testable claims, plus a Microsoft365DSC configuration for the Conditional Access, Intune and Exchange audit settings it describes.",
+    "Built a parser for Microsoft365DSC exports and a comparison that reports match, mismatch or missing for every claim, then rolled the evidence up to 27 NIST SP 800-171A objectives.",
+    "On a fictional tenant it found 3 mismatches: a report-only policy and drifted session timeout (fix the tenant) and a break-glass exclusion (edit the SSP, with proposed text). Standard-library Python, 11 tests; tenant scripts not yet run against a real tenant."
+  ],
+  "link": "projects/cui-enclave-ssp-alignment/",
+  "presentation": {
+    "id": "cui-enclave-ssp-alignment",
+    "kind": "CMMC / NIST 800-171 · GRC engineering · Fictional data",
+    "summary": "When the SSP and the tenant disagree, decide which one is wrong.",
+    "image": "projects/cui-enclave-ssp-alignment/dashboard.png",
+    "demo": "projects/cui-enclave-ssp-alignment/",
+    "study": "https://github.com/shassanahmed93-rgb/cui-enclave-ssp-alignment",
+    "metric": "19 claims · 27 objectives · 3 mismatches resolved",
+    "route": "SSP claims → Microsoft365DSC export → Compare → 800-171A map"
+  }
+},
+{
   "slug": "sox-change-control-testing",
   "name": "SOX Change-Control Testing",
   "subtitle": "SOX 404 ITGC program change, full-population test on GitHub · Fictional data",
